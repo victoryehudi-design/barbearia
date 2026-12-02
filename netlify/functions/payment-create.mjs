@@ -3,8 +3,10 @@ const json=(d,s=200)=>new Response(JSON.stringify(d),{status:s,headers:{"content
 export default async(req)=>{
  if(req.method!=="POST")return json({error:"Método não permitido"},405);
  try{
-  const url=Netlify.env.get("SUPABASE_URL"),secret=Netlify.env.get("SUPABASE_SECRET_KEY"),token=Netlify.env.get("MERCADOPAGO_ACCESS_TOKEN");
-  if(!url||!secret||!token)throw new Error("Backend sem variáveis de ambiente.");
+  const token=Netlify.env.get("MERCADOPAGO_ACCESS_TOKEN"),webhookSecret=Netlify.env.get("MERCADOPAGO_WEBHOOK_SECRET");
+  if(!token||!webhookSecret)return json({error:"Pagamento online temporariamente indisponível. Nenhuma reserva foi criada."},503);
+  const url=Netlify.env.get("SUPABASE_URL"),secret=Netlify.env.get("SUPABASE_SECRET_KEY");
+  if(!url||!secret)throw new Error("Backend sem variáveis de ambiente.");
   const b=await req.json();
   if(!b.service_id||!b.customer_name||!b.customer_phone||!b.booking_date||!b.start_time)throw new Error("Preencha todos os campos.");
   if(String(b.customer_name).trim().length<3||String(b.customer_phone).replace(/\D/g,"").length<10)throw new Error("Nome ou telefone inválido.");

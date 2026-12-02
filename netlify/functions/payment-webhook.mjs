@@ -13,8 +13,9 @@ export default async(req)=>{
  if(req.method!=="POST")return json({error:"Método não permitido"},405);
  try{
   const webhookSecret=Netlify.env.get("MERCADOPAGO_WEBHOOK_SECRET"),token=Netlify.env.get("MERCADOPAGO_ACCESS_TOKEN");
+  if(!webhookSecret||!token)return json({error:"Confirmação de pagamentos temporariamente indisponível."},503);
   const url=Netlify.env.get("SUPABASE_URL"),secret=Netlify.env.get("SUPABASE_SECRET_KEY");
-  if(!webhookSecret||!token||!url||!secret)return json({error:"Webhook não configurado"},500);
+  if(!url||!secret)return json({error:"Webhook não configurado"},500);
   const u=new URL(req.url),body=await req.json(),paymentId=body.data?.id||u.searchParams.get("data.id");
   if(!paymentId)return json({received:true});
   if(!validSignature(req,String(paymentId),webhookSecret))return json({error:"Assinatura inválida"},401);
