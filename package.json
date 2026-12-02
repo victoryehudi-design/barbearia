@@ -1,8 +1,13 @@
 {
   "name": "barbearia-agendamento",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
-  "scripts": { "dev": "netlify dev" },
-  "dependencies": { "@supabase/supabase-js": "2.57.0" }
+  "scripts": {
+    "dev": "netlify dev"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.57.0",
+    "@supabase/server": "1.10.0"
+  }
 }
